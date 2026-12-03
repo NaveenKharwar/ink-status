@@ -20,10 +20,10 @@ status-website:
   name: Ink status
   logoUrl: https://withink.app/favicon.png
   favicon: https://withink.app/favicon.png
-  themeUrl: https://raw.githubusercontent.com/NaveenKharwar/ink-status/master/assets/ink-theme.css
+  themeUrl: https://cdn.jsdelivr.net/gh/NaveenKharwar/ink-status@master/assets/ink-theme.css
   links:
     - rel: stylesheet
-      href: https://raw.githubusercontent.com/NaveenKharwar/ink-status/master/assets/ink-theme.css
+      href: https://cdn.jsdelivr.net/gh/NaveenKharwar/ink-status@master/assets/ink-theme.css
   introTitle: "Ink service status"
   introMessage: "A quiet view of Ink's availability and incident history."
   navbar:
