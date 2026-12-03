@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Ink app",
+    "url": "https://app.withink.app/",
+    "icon": "https://icons.duckduckgo.com/ip3/app.withink.app.ico",
+    "slug": "ink-app",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 0,
+    "timeDay": 0,
+    "timeWeek": 0,
+    "timeMonth": 0,
+    "timeYear": 0,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "Ink API",
+    "url": "https://app.withink.app/api/session",
+    "icon": "https://icons.duckduckgo.com/ip3/app.withink.app.ico",
+    "slug": "ink-api",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 0,
+    "timeDay": 0,
+    "timeWeek": 0,
+    "timeMonth": 0,
+    "timeYear": 0,
+    "dailyMinutesDown": {}
+  }
+]
