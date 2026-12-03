@@ -1,0 +1,11 @@
+{
+  "name": "ink-status-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "synthetic": "node scripts/synthetic-check.mjs"
+  },
+  "dependencies": {
+    "yjs": "^13.6.27"
+  }
+}

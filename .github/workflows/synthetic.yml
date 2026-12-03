@@ -1,0 +1,35 @@
+name: Synthetic checks
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deployment_smoke]
+
+concurrency:
+  group: synthetic-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Private writer flow
+    if: vars.SYNTHETIC_CHECKS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run synthetic flow
+        env:
+          APP_URL: https://app.withink.app
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          SYNTHETIC_EMAIL: ${{ secrets.SYNTHETIC_EMAIL }}
+          SYNTHETIC_PASSWORD: ${{ secrets.SYNTHETIC_PASSWORD }}
+          SYNTHETIC_WARN_MS: "5000"
+          SYNTHETIC_FAIL_MS: "10000"
+        run: npm run synthetic
