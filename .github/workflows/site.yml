@@ -59,7 +59,11 @@ jobs:
         env:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Use Ink status homepage
-        run: cp status-page/index.html site/status-page/__sapper__/export/index.html
+        run: |
+          cp status-page/index.html site/status-page/__sapper__/export/index.html
+          mkdir -p site/status-page/__sapper__/export/history/ink-app site/status-page/__sapper__/export/history/ink-api
+          sed -e 's/__NAME__/Ink App/g' -e 's/__SLUG__/ink-app/g' status-page/history-template.html > site/status-page/__sapper__/export/history/ink-app/index.html
+          sed -e 's/__NAME__/Ink API/g' -e 's/__SLUG__/ink-api/g' status-page/history-template.html > site/status-page/__sapper__/export/history/ink-api/index.html
       - uses: peaceiris/actions-gh-pages@v4
         name: GitHub Pages Deploy
         with:
