@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__NAME__ history · Ink status</title>
+  <link rel="icon" href="https://withink.app/favicon.png">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Lora:wght@500;600&display=swap");
+    :root{color-scheme:light dark;--paper:#fff;--ink:#202025;--muted:#65656d;--rule:#e5e5e5;--accent:#456f0c;--wash:#f7f7f7}
+    @media(prefers-color-scheme:dark){:root{--paper:#17171b;--ink:#ececee;--muted:#9a9aa3;--rule:#34343b;--accent:#8fbf4a;--wash:#1e1e23}}
+    *{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--paper);color:var(--ink);font:15px/1.5 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}.wrap{width:min(calc(100% - 40px),680px);margin-inline:auto}.nav{display:flex;justify-content:space-between;padding:30px 0 18px}.wordmark{color:var(--ink);font:500 26px/1 "Lora",Georgia,serif;text-decoration:none}.nav a:not(.wordmark){color:var(--muted);font-size:14px;text-decoration:none}.nav a:hover{color:var(--ink)}
+    main{padding:108px 0 110px}h1,h2,p{margin:0}h1,h2{font-family:"Lora",Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.2}h1{font-size:clamp(30px,4vw,46px)}h2{font-size:21px}.lede{margin-top:16px;color:var(--muted);font-size:16px}.summary{display:flex;align-items:center;gap:12px;margin-top:48px;padding:19px 20px;border:1px solid var(--rule)}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+    .section{margin-top:62px}.section h2{margin-bottom:22px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.fact{padding:18px 0}.fact+.fact{border-left:1px solid var(--rule);padding-left:24px}.fact-label{display:block;color:var(--muted);font-size:13px}.fact-value{display:block;margin-top:4px;font-size:20px}
+    .graph{margin-top:0;border-top:1px solid var(--rule);padding-top:22px}.graph img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--wash)}.note{margin-top:18px;color:var(--muted);font-size:14px}.note a{color:var(--ink)}footer{border-top:1px solid var(--rule);padding:28px 0 46px;color:var(--muted);font-size:13px}.footer-links{display:flex;gap:18px}.footer-links a{color:var(--ink)}
+    @media(max-width:700px){.nav{padding-top:20px}main{padding:66px 0 76px}.facts{grid-template-columns:1fr}.fact+.fact{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav"><a class="wordmark" href="../../">Ink</a><a href="../../">Back to status</a></header>
+  <main class="wrap">
+    <h1>__NAME__</h1>
+    <p class="lede">Availability and response history for this monitored service.</p>
+    <div class="summary"><span class="dot"></span><strong id="state">Loading current status…</strong></div>
+    <section class="section"><h2>At a glance</h2><div class="facts"><div class="fact"><span class="fact-label">Uptime</span><strong id="uptime" class="fact-value">—</strong></div><div class="fact"><span class="fact-label">Average response</span><strong id="response" class="fact-value">—</strong></div></div></section>
+    <section class="section"><h2>Response time</h2><div class="graph"><img src="../../graphs/__SLUG__/response-time-week.png" alt="Response-time graph for __NAME__"></div><p class="note">This chart shows the recent response-time record. <span id="target">Monitoring data is public; the service endpoint is not linked from this page.</span></p></section>
+  </main>
+  <footer><div class="wrap"><div class="footer-links"><a href="https://withink.app/">Ink</a><a href="https://github.com/NaveenKharwar/ink-status">Open source</a></div><p>Public availability and incident history for Ink.</p></div></footer>
+  <script>
+    fetch("https://raw.githubusercontent.com/NaveenKharwar/ink-status/master/history/summary.json").then(response=>response.json()).then(services=>{const service=services.find(item=>item.slug==="__SLUG__");if(!service)return;document.querySelector("#state").textContent=service.status==="up"?"Available":service.status==="down"?"Having trouble":"No data";document.querySelector("#uptime").textContent=service.uptimeMonth||"No data";document.querySelector("#response").textContent=service.timeMonth?`${service.timeMonth} ms`:"No data";}).catch(()=>{document.querySelector("#state").textContent="Status data unavailable"});
+  </script>
+</body>
+</html>
