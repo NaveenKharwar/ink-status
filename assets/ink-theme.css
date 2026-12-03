@@ -1,0 +1,29 @@
+:root {
+  --body-background-color: #ffffff;
+  --body-text-color: #202025;
+  --card-background-color: #ffffff;
+  --card-border-color: #e5e5e5;
+  --nav-background-color: #ffffff;
+  --nav-border-bottom-color: #e5e5e5;
+  --tag-color: #65656d;
+  --tag-up-background-color: #edf4e5;
+  --tag-up-text-color: #365809;
+  --tag-down-background-color: #f8e9df;
+  --tag-down-text-color: #8a481f;
+  --tag-degraded-background-color: #f8e9df;
+  --tag-degraded-text-color: #8a481f;
+  --up-border-left-color: #456f0c;
+  --down-border-left-color: #a85a24;
+  --degraded-border-left-color: #a85a24;
+  --error-button-background-color: #a85a24;
+  --submit-button-background-color: #456f0c;
+}
+
+html, body { font-family: "DM Sans", Arial, sans-serif; }
+h1, h2, h3, h4, nav a, .nav a { font-family: Lora, Georgia, serif; font-weight: 500; }
+body { background: var(--body-background-color); }
+nav { border-bottom-width: 1px; }
+.container { max-width: 640px; }
+a { color: #456f0c; }
+article { border-radius: 0; box-shadow: none; }
+button, input, select { border-radius: 0; }
