@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17171b">
+  <title>Ink status</title>
+  <link rel="icon" href="https://withink.app/favicon.png">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Lora:wght@500;600&display=swap");
+    :root{color-scheme:light dark;--paper:#fff;--ink:#202025;--muted:#65656d;--rule:#e5e5e5;--accent:#456f0c;--warn:#a85a24;--wash:#f7f7f7;--unknown:#d7d7dc}
+    @media(prefers-color-scheme:dark){:root{--paper:#17171b;--ink:#ececee;--muted:#9a9aa3;--rule:#34343b;--accent:#8fbf4a;--warn:#e6ad78;--wash:#1e1e23;--unknown:#34343b}}
+    *{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--paper);color:var(--ink);font:15px/1.5 "DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    .wrap{width:min(calc(100% - 40px),680px);margin-inline:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0 18px}.wordmark{font:500 26px/1 "Lora",Georgia,serif;letter-spacing:-.01em}.links{display:flex;gap:24px;font-size:14px}.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--ink)}
+    main{padding:108px 0 110px}h1,h2,p{margin:0}h1,h2{font-family:"Lora",Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.2}h1{font-size:clamp(30px,4vw,46px)}h2{font-size:21px}.lede{margin-top:16px;color:var(--muted);font-size:16px}
+    .summary{display:flex;align-items:center;gap:12px;margin-top:48px;padding:19px 20px;border:1px solid var(--rule);background-image:radial-gradient(circle,var(--muted) .7px,transparent 1px);background-size:9px 9px;background-position:4.5px 4.5px}.dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--accent)}
+    .section{margin-top:62px}.section h2{margin-bottom:22px}.service-list{border-top:1px solid var(--rule)}.service{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px;padding:17px 0;border-bottom:1px solid var(--rule)}.service-name{font-family:"Lora",Georgia,serif;font-size:18px}.service-meta{color:var(--accent);font-size:14px;white-space:nowrap}.service-meta.down{color:var(--warn)}
+    .history{border-top:1px solid var(--rule);padding-top:22px}.history-row{padding:18px 0;border-bottom:1px solid var(--rule)}.history-label{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}.bars{display:flex;gap:3px;height:24px;margin-top:14px}.bar{flex:1;min-width:0;background:var(--accent);opacity:.8}.bar.down{background:var(--warn)}.bar.unknown{background:var(--unknown);opacity:1}.legend{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:12px}
+    .note{margin-top:18px;color:var(--muted);font-size:14px}.note a{color:var(--ink)}
+    footer{border-top:1px solid var(--rule);padding:28px 0 46px;color:var(--muted);font-size:13px}.footer-links{display:flex;gap:18px}.footer-links a{color:var(--ink)}
+    @media(max-width:700px){.nav{padding-top:20px}.links{gap:14px}.links a:first-child{display:none}main{padding:66px 0 76px}.service-meta{white-space:normal;text-align:right}.history-label{display:block}.history-label span{display:block}.history-label span+span{margin-top:4px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav"><a class="wordmark" href="https://withink.app/">Ink</a><nav class="links" aria-label="Main"><a href="/">Status</a><a href="https://withink.app/">withink.app</a></nav></header>
+  <main class="wrap">
+    <h1>Ink service status</h1>
+    <p class="lede">A small public record of whether the doors are open.</p>
+    <div class="summary" aria-live="polite"><span class="dot" aria-hidden="true"></span><strong id="summary">Loading checked services…</strong></div>
+    <section class="section" aria-labelledby="services"><h2 id="services">At a glance</h2><div id="services-list" class="service-list"></div></section>
+    <section class="section" aria-labelledby="history"><h2 id="history">Recent history</h2><div id="history-list" class="history"></div><p class="note">Bars show the available 30-day uptime record. Grey means the monitor has no record for that day. <a href="https://github.com/NaveenKharwar/ink-status">View the public monitoring data.</a></p></section>
+  </main>
+  <footer><div class="wrap"><div class="footer-links"><a href="https://withink.app/">Ink</a><a href="https://github.com/NaveenKharwar/ink-status">Open source</a></div><p>Public availability and incident history for Ink.</p></div></footer>
+  <script>
+    const repo="https://raw.githubusercontent.com/NaveenKharwar/ink-status/master";
+    const fallback=[{name:"Ink app",slug:"ink-app",status:"unknown",uptimeMonth:"N/A"},{name:"Ink API",slug:"ink-api",status:"unknown",uptimeMonth:"N/A"}];
+    const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node};
+    function bars(service){const row=el("div","bars");const down=service.dailyMinutesDown||{};const hasMonth=service.uptimeMonth&&service.uptimeMonth!=="N/A";for(let i=0;i<30;i++){const bar=el("span","bar");const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-(29-i));const key=date.toISOString().slice(0,10);if(!hasMonth)bar.classList.add("unknown");else if(Object.keys(down).some(day=>day.startsWith(key)))bar.classList.add("down");bar.setAttribute("title",key);row.append(bar)}return row}
+    function render(services){const available=services.length>0&&services.every(s=>s.status==="up");document.querySelector("#summary").textContent=available?"All checked services are available":"Some checked services need attention";const list=document.querySelector("#services-list"),history=document.querySelector("#history-list");list.replaceChildren();history.replaceChildren();services.forEach(service=>{const item=el("a","service");item.href=`/history/${service.slug}`;item.style.color="inherit";item.style.textDecoration="none";const name=el("span","service-name",service.name);const meta=el("span","service-meta"+(service.status==="up"?"":" down"),service.status==="up"?"Available":service.status==="down"?"Having trouble":"No data");item.append(name,meta);list.append(item);const row=el("div","history-row"),label=el("div","history-label"),labelName=el("span",null,service.name),labelState=el("span",null,service.uptimeMonth&&service.uptimeMonth!=="N/A"?`${service.uptimeMonth} uptime`:"No monitoring data");label.append(labelName,labelState);row.append(label,bars(service));history.append(row)});const legend=el("div","legend");legend.append(el("span",null,"30 days ago"),el("span",null,"Today"));history.append(legend)}
+    fetch(`${repo}/history/summary.json`).then(response=>{if(!response.ok)throw new Error("summary unavailable");return response.json()}).then(render).catch(()=>render(fallback));
+    if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(registrations=>registrations.forEach(registration=>registration.unregister()));
+  </script>
+</body>
+</html>
