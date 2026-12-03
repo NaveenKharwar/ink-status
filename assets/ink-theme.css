@@ -54,9 +54,9 @@ nav {
 }
 
 nav .container {
-  width: min(calc(100% - 40px), 1040px);
+  width: min(calc(100% - 40px), 680px);
   min-height: 74px;
-  padding: 18px 0;
+  padding: 30px 0 18px;
 }
 
 nav .logo {
@@ -67,9 +67,7 @@ nav .logo {
 }
 
 nav .logo img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
+  display: none;
 }
 
 nav ul { gap: 24px; }
@@ -81,17 +79,14 @@ nav ul a {
 nav ul a:hover, nav ul a[aria-current="page"] { color: var(--body-text-color); }
 
 main.container {
-  width: min(calc(100% - 40px), 1040px);
+  width: min(calc(100% - 40px), 680px);
   max-width: none;
-  padding: 92px 0 112px;
+  padding: 108px 0 110px;
 }
 
 main > header {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
-  align-items: end;
-  gap: 80px;
-  margin: 0 0 52px;
+  display: block;
+  margin: 0 0 48px;
 }
 
 h1, h2, h3, h4 {
@@ -106,13 +101,16 @@ h4 { font-size: 18px; }
 .lead { margin-top: 16px; color: var(--ink-muted); font-size: 16px; }
 
 article.up {
-  margin: 0 0 80px;
+  margin: 0 0 62px;
   border: 1px solid var(--ink-rule);
   border-left: 1px solid var(--ink-rule);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   padding: 19px 20px;
+  background-image: radial-gradient(circle, var(--ink-muted) .7px, transparent 1px);
+  background-size: 9px 9px;
+  background-position: 4.5px 4.5px;
 }
 
 article.up::first-letter { color: var(--up-border-left-color); }
@@ -124,7 +122,7 @@ article.up::first-letter { color: var(--up-border-left-color); }
 }
 
 .f h2 { margin: 0 0 22px; }
-.f.r { border: 0; padding: 0; margin: -48px 0 0; }
+.f.r { border: 0; padding: 0; margin: 0 0 20px; }
 .f.r label {
   color: var(--ink-muted);
   border-color: var(--ink-rule);
@@ -134,27 +132,34 @@ article.up::first-letter { color: var(--up-border-left-color); }
 
 .live-status {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px;
-  margin-top: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 0;
 }
 
 .live-status article {
-  min-height: 150px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   border: 0;
   border-top: 1px solid var(--ink-rule);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  padding: 20px 0;
+  padding: 17px 0;
 }
 
 .live-status article:hover { transform: none; box-shadow: none; }
-.live-status h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.live-status article.graph { background-image: none !important; }
+.live-status h4 { display: flex; align-items: center; gap: 10px; margin: 0; }
 .live-status h4 a { color: var(--body-text-color); text-decoration: none; }
 .live-status h4 a:hover { color: var(--up-border-left-color); }
 .live-status .icon { width: 18px; height: 18px; border-radius: 0; }
-.live-status .data { color: var(--up-border-left-color); font-weight: 500; }
+.live-status article > div { color: var(--up-border-left-color); font-size: 14px; white-space: nowrap; }
+.live-status article > div + div { display: none; }
+.live-status .data { color: inherit; font-weight: 500; }
 
 footer {
   border-top: 1px solid var(--ink-rule);
@@ -164,17 +169,18 @@ footer {
   font-size: 13px;
 }
 
-footer p { width: min(100%, 1040px); margin: 0 auto; }
+footer p { width: min(100%, 680px); margin: 0 auto; }
 footer a { color: var(--body-text-color); }
 
 a { color: var(--up-border-left-color); }
 button, input, select { border-radius: 0; }
 
 @media (max-width: 700px) {
-  nav .container, main.container { width: min(calc(100% - 40px), 640px); }
+  nav .container, main.container { width: min(calc(100% - 40px), 680px); }
   main.container { padding: 66px 0 76px; }
-  main > header { display: block; margin-bottom: 34px; }
+  main > header { margin-bottom: 34px; }
   article.up { margin-bottom: 58px; }
   .f.r { margin: 0 0 20px; }
-  .live-status { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .live-status article { align-items: flex-start; }
+  .live-status article > div { white-space: normal; text-align: right; }
 }
