@@ -3,11 +3,19 @@
     "2026-12-03": {
       "responseTime": 1123,
       "status": "up"
+    },
+    "2026-12-04": {
+      "responseTime": 1241,
+      "status": "up"
     }
   },
   "ink-api": {
     "2026-12-03": {
       "responseTime": 1019,
+      "status": "up"
+    },
+    "2026-12-04": {
+      "responseTime": 1041,
       "status": "up"
     }
   }
