@@ -1,7 +1,7 @@
 url: https://app.withink.app/api/session
-status: up
-code: 401
-responseTime: 837
-lastUpdated: 2026-12-31T03:34:23.131Z
+status: down
+code: 502
+responseTime: 3877
+lastUpdated: 2026-12-31T22:50:04.382Z
 startTime: 2026-12-03T14:02:54.173Z
 generator: Upptime <https://github.com/upptime/upptime>
