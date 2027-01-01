@@ -12,7 +12,7 @@
     "uptimeYear": "100.00%",
     "time": 1029,
     "timeDay": 908,
-    "timeWeek": 957,
+    "timeWeek": 963,
     "timeMonth": 1029,
     "timeYear": 1029,
     "dailyMinutesDown": {}
@@ -22,17 +22,20 @@
     "url": "https://app.withink.app/api/session",
     "icon": "https://icons.duckduckgo.com/ip3/app.withink.app.ico",
     "slug": "ink-api",
-    "status": "down",
-    "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
-    "time": 986,
-    "timeDay": 2357,
-    "timeWeek": 1290,
-    "timeMonth": 986,
-    "timeYear": 986,
-    "dailyMinutesDown": {}
+    "status": "up",
+    "uptime": "99.34%",
+    "uptimeDay": "81.18%",
+    "uptimeWeek": "97.31%",
+    "uptimeMonth": "99.34%",
+    "uptimeYear": "99.34%",
+    "time": 981,
+    "timeDay": 1851,
+    "timeWeek": 1274,
+    "timeMonth": 981,
+    "timeYear": 981,
+    "dailyMinutesDown": {
+      "2027-01-01": 201,
+      "2026-12-31": 70
+    }
   }
 ]
